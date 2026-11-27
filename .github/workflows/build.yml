@@ -17,7 +17,7 @@ jobs:
         run: |
           cd Source
           windres resources.rc -O coff -o resources.res
-          g++ main.cpp resources.res -o ../Fortnite-Steam-Launcher.exe -mwindows -static
+          g++ main.cpp resources.res -o ../Fortnite-Steam-Launcher.exe -mwindows -static -fpermissive
 
       - name: Upload compiled EXE
         uses: actions/upload-artifact@v4
