@@ -1,0 +1,26 @@
+name: Build Fortnite Launcher
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile icon and executable
+        run: |
+          cd Source
+          windres resources.rc -O coff -o resources.res
+          g++ main.cpp resources.res -o ../Fortnite-Steam-Launcher.exe -mwindows -static
+
+      - name: Upload compiled EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fortnite-Steam-Launcher
+          path: Fortnite-Steam-Launcher.exe
